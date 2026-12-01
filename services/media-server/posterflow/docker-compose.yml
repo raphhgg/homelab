@@ -1,6 +1,6 @@
 services:
   posterflow:
-    image: dweagle/posterflow:develop
+    image: dweagle/posterflow:0.18.6
     container_name: posterflow
     hostname: posterflow
     environment:

@@ -67,6 +67,10 @@ services:
       # Whitelist mode: only check/update containers with enable=true label
       - WATCHTOWER_LABEL_ENABLE=true
 
+      # Do not recreate mosquitto: its image VOLUME /mosquitto/data is an
+      # anonymous volume that Watchtower replaces, wiping retained z2m discovery.
+      - WATCHTOWER_DISABLE_CONTAINERS=mosquitto
+
       # Cleanup old images after update
       - WATCHTOWER_CLEANUP=true
 

@@ -20,8 +20,9 @@ services:
       test: wget --no-verbose --tries=1 --spider http://localhost:32400/web
     volumes:
     - ${DOCKER_APPDATA_PATH}/plex/config:/config
-    - ${DOCKER_APPDATA_PATH}/plex/transcode:/transcode
     - ${MEDIAS_PATH}:/data/medias
+    tmpfs:
+    - /transcode:size=16g,mode=1777
     ports:
     - 32400:32400
     restart: always

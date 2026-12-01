@@ -392,8 +392,8 @@ def run_metadata_scan(client: StashClient, performer_path: str) -> str:
             input: {
               paths: [$path],
               rescan: true,
-              scanGenerateCovers: false,
-              scanGeneratePreviews: false,
+              scanGenerateCovers: true,
+              scanGeneratePreviews: true,
               scanGenerateImagePreviews: false,
               scanGenerateSprites: false,
               scanGeneratePhashes: false,

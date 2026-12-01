@@ -64,9 +64,39 @@ is_video_file() {
   esac
 }
 
+INCOMPLETE_SKIP_FILE="$(mktemp)"
+if [ -x /scripts/list-incomplete-qbit-files.py ]; then
+  /scripts/list-incomplete-qbit-files.py > "$INCOMPLETE_SKIP_FILE" || log "warn: incomplete skip list failed"
+else
+  : > "$INCOMPLETE_SKIP_FILE"
+fi
+trap 'rm -f "$INCOMPLETE_SKIP_FILE"' EXIT
+
+is_incomplete_src() {
+  src="$1"
+  if [ ! -s "$INCOMPLETE_SKIP_FILE" ]; then
+    return 1
+  fi
+  if grep -Fxq "$src" "$INCOMPLETE_SKIP_FILE"; then
+    return 0
+  fi
+  while IFS= read -r skip_path; do
+    [ -n "$skip_path" ] || continue
+    case "$src" in
+      "$skip_path"|"$skip_path"/*) return 0 ;;
+    esac
+  done < "$INCOMPLETE_SKIP_FILE"
+  return 1
+}
+
 link_one() {
   src="$1"
   dest="$2"
+
+  if is_incomplete_src "$src"; then
+    log "skip: incomplete torrent file: $src"
+    return 0
+  fi
 
   mkdir -p "$(dirname "$dest")"
 

@@ -1,3 +1,2 @@
 - $include: ../../widgets/qbittorrent.yml
-- $include: ../../widgets/linkwarden.yml
 - $include: ../../widgets/bookmarks-general.yml

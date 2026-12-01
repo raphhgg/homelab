@@ -13,6 +13,30 @@ services:
       MCP_TRANSPORT: http
       MCP_HOST: 0.0.0.0
       MCP_PORT: "8765"
+    # Radarr and Sonarr live in other compose projects, so depends_on can't be used.
+    # Wait up to 3 min for both to answer before starting (added 2026-11-09).
+    entrypoint:
+      - sh
+      - -c
+      - |
+        node -e '
+        const urls = [process.env.RADARR_URL, process.env.SONARR_URL].filter(Boolean);
+        const deadline = Date.now() + 180000;
+        (async () => {
+          for (const u of urls) {
+            for (;;) {
+              try { await fetch(u + "/ping", { signal: AbortSignal.timeout(3000) }); console.error("taparr-wait: " + u + " is up"); break; }
+              catch {
+                if (Date.now() > deadline) { console.error("taparr-wait: " + u + " still unreachable, starting anyway"); break; }
+                await new Promise((r) => setTimeout(r, 3000));
+              }
+            }
+          }
+        })();
+        '
+        exec docker-entrypoint.sh "$$@"
+      - sh
+    command: ["node", "apps/mcp/src/cli.ts"]
     networks:
       - media
     restart: always
