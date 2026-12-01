@@ -1,6 +1,6 @@
 services:
   posterflow:
-    image: dweagle/posterflow:0.18.6
+    image: dweagle/posterflow:0.20.1@sha256:ffb2d8584d26d70e9d0900a945fafa2246173e232c9a846f6fc82be1cbceade0
     container_name: posterflow
     hostname: posterflow
     environment:
@@ -14,7 +14,7 @@ services:
       - ${DOCKER_APPDATA_PATH}/daps/posters:/posters:rw
       - ${DOCKER_APPDATA_PATH}/kometa/assets:/assets:rw
       - ${DOCKER_APPDATA_PATH}/daps-ui/sa.json:/run/secrets/daps-ui-service-account.json:ro
-      - ${DOCKER_APPDATA_PATH}/posterflow/patches/plex.py:/app/util/media_server/plex.py:ro
+      - ${DOCKER_APPDATA_PATH}/plex/config/Metadata:/plex/metadata:rw
     restart: always
     labels:
       - "traefik.enable=true"
