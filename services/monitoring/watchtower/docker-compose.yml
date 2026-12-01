@@ -31,7 +31,7 @@ services:
       - TZ=${TZ}
       - DOCKER_HOST=tcp://watchtower-proxy:2375
 
-      # SCHEDULED MODE - Runs daily at 05:00 (after ImageMaid completes at 04:00)
+      # SCHEDULED MODE - Runs daily at 05:00
       - WATCHTOWER_SCHEDULE=0 0 5 * * *
 
       # Notifications via Shoutrrr (Discord + Gotify)

@@ -9,11 +9,6 @@
       description: Plex metadata manager
       icon: /assets/icons/kometa.png
       hide: false
-    imagemaid:
-      name: ImageMaid
-      description: Plex image cleanup
-      icon: /assets/icons/image-maid.png
-      hide: false
     plex-auto-languages:
       name: Plex-Auto-Languages
       description: Automatic audio/subtitle selection
