@@ -1,6 +1,6 @@
 services:
   posterflow:
-    image: dweagle/posterflow:0.20.1@sha256:ffb2d8584d26d70e9d0900a945fafa2246173e232c9a846f6fc82be1cbceade0
+    image: dweagle/posterflow:develop
     container_name: posterflow
     hostname: posterflow
     environment:
