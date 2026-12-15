@@ -65,7 +65,11 @@ is_video_file() {
 }
 
 INCOMPLETE_SKIP_FILE="$(mktemp)"
-if [ -x /scripts/list-incomplete-qbit-files.py ]; then
+if [ -n "${NSFW_INCOMPLETE_SKIP_FILE:-}" ] && [ -r "$NSFW_INCOMPLETE_SKIP_FILE" ]; then
+  # Batch callers (reconcile-qbit-stash.sh) build the list once per run instead
+  # of asking qBittorrent for every torrent.
+  cp "$NSFW_INCOMPLETE_SKIP_FILE" "$INCOMPLETE_SKIP_FILE"
+elif [ -x /scripts/list-incomplete-qbit-files.py ]; then
   /scripts/list-incomplete-qbit-files.py > "$INCOMPLETE_SKIP_FILE" || log "warn: incomplete skip list failed"
 else
   : > "$INCOMPLETE_SKIP_FILE"

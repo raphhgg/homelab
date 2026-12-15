@@ -22,6 +22,10 @@ def main() -> int:
             progress = float(torrent.get("progress") or 0)
             if not save or not torrent_hash or progress >= 1:
                 continue
+            # Torrents whose files are gone write nothing; fetching their file
+            # lists (~1000 of them) on every completion pinned qBittorrent's CPU.
+            if torrent.get("state") in ("missingFiles", "error"):
+                continue
             try:
                 files = fetch("/api/v2/torrents/files?hash=" + torrent_hash)
             except Exception:
